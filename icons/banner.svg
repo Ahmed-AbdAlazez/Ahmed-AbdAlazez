@@ -1,34 +1,167 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="170" viewBox="0 0 840 170" role="img" aria-label="Hi, I'm Ahmed Abd Alazez (Prof)">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="240" viewBox="0 0 880 240" role="img" aria-label="Ahmed Abd Alazez — Computer Engineering Student">
 <defs>
   <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#0d1117"/>
-    <stop offset="50%" stop-color="#161b22"/>
-    <stop offset="100%" stop-color="#0f2942"/>
+    <stop offset="0%" stop-color="#06090f"/>
+    <stop offset="55%" stop-color="#0d1522"/>
+    <stop offset="100%" stop-color="#0a1f2e"/>
   </linearGradient>
-  <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#58a6ff"/>
-    <stop offset="50%" stop-color="#3fb950"/>
-    <stop offset="100%" stop-color="#58a6ff"/>
+  <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#34d399" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowC" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="55%" stop-color="#7dd3fc"/>
+    <stop offset="100%" stop-color="#6ee7b7"/>
   </linearGradient>
+  <linearGradient id="scan" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.55"/>
+  </pattern>
+  <clipPath id="cardClip">
+    <rect width="880" height="240" rx="18"/>
+  </clipPath>
 </defs>
+
 <style>
-  .title {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 32px; font-weight: 800; fill: #f0f6fc; }}
-  .sub {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; fill: #8b949e; }}
-  .tag {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #58a6ff; }}
-  .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
-  .slide {{ animation: floatbar 4s ease-in-out infinite; }}
-  .orb {{ animation: drift 6s ease-in-out infinite; }}
-  @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
-  @keyframes floatbar {{ 0%, 100% {{ transform: translateX(0); }} 50% {{ transform: translateX(18px); }} }}
-  @keyframes drift {{ 0%, 100% {{ transform: translateY(0); opacity: 0.16; }} 50% {{ transform: translateY(-10px); opacity: 0.28; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .pulse, .slide, .orb {{ animation: none; }} }}
+  .chrome { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: #64748b; }
+  .prompt { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #34d399; font-weight: 600; }
+  .name { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 38px; font-weight: 800; fill: url(#nameGrad); letter-spacing: -0.5px; }
+  .role { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 17px; fill: #cbd5e1; font-weight: 500; opacity: 0; }
+  .pill { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 11px; fill: #94a3b8; font-weight: 600; }
+  .cursor { animation: blink 1s steps(1) infinite; }
+  .scanline { animation: sweep 5.5s ease-in-out infinite; }
+  .blobA { animation: driftA 9s ease-in-out infinite; }
+  .blobB { animation: driftB 11s ease-in-out infinite; }
+  .blobC { animation: driftC 13s ease-in-out infinite; }
+  .dotPulse { animation: pulse 2s ease-in-out infinite; }
+
+  .r1 { animation: cycle 9s ease-in-out 0s infinite; }
+  .r2 { animation: cycle 9s ease-in-out 3s infinite; }
+  .r3 { animation: cycle 9s ease-in-out 6s infinite; }
+
+  .bar { transform-box: fill-box; transform-origin: center bottom; animation: eq 1.4s ease-in-out infinite; }
+  .b1 { animation-delay: 0.0s; }
+  .b2 { animation-delay: 0.18s; }
+  .b3 { animation-delay: 0.36s; }
+  .b4 { animation-delay: 0.12s; }
+  .b5 { animation-delay: 0.44s; }
+  .b6 { animation-delay: 0.28s; }
+  .b7 { animation-delay: 0.08s; }
+
+  .node { animation: nodeGlow 3.2s ease-in-out infinite; }
+  .n2 { animation-delay: 1.0s; }
+  .n3 { animation-delay: 2.0s; }
+
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes sweep { 0% { transform: translateX(-280px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(880px); opacity: 0; } }
+  @keyframes driftA { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-28px, 18px); } }
+  @keyframes driftB { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(24px, -22px); } }
+  @keyframes driftC { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-18px, -16px); } }
+  @keyframes cycle {
+    0% { opacity: 0; transform: translateY(10px); }
+    6%, 28% { opacity: 1; transform: translateY(0); }
+    34%, 100% { opacity: 0; transform: translateY(-10px); }
+  }
+  @keyframes eq {
+    0%, 100% { transform: scaleY(0.28); opacity: 0.55; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes nodeGlow {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor, .scanline, .blobA, .blobB, .blobC, .dotPulse, .r2, .r3, .bar, .node { animation: none; }
+    .r1 { animation: none; opacity: 1; }
+  }
 </style>
-<rect width="840" height="170" rx="16" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
-<circle class="orb" cx="760" cy="40" r="65" fill="#58a6ff" opacity="0.16"/>
-<circle class="orb" cx="700" cy="145" r="45" fill="#3fb950" opacity="0.14"/>
-<rect class="slide" x="36" y="138" width="120" height="4" rx="2" fill="url(#accent)"/>
-<circle class="pulse" cx="44" cy="42" r="5" fill="#3fb950"/>
-<text class="tag" x="58" y="46">AVAILABLE TO COLLABORATE &amp; BUILD</text>
-<text class="title" x="36" y="88">Hi, I&#39;m Ahmed Abd Alazez (Prof)</text>
-<text class="sub" x="36" y="118">Computer Engineering Student @ Cairo University  &#8226;  Building Real-World Systems</text>
+
+<g clip-path="url(#cardClip)">
+  <!-- Background & animated grid -->
+  <rect width="880" height="240" fill="url(#bg)"/>
+  <rect width="880" height="240" fill="url(#grid)"/>
+
+  <!-- Ambient drifting glows -->
+  <circle class="blobA" cx="760" cy="40" r="190" fill="url(#glowA)"/>
+  <circle class="blobB" cx="140" cy="215" r="170" fill="url(#glowB)"/>
+  <circle class="blobC" cx="560" cy="200" r="150" fill="url(#glowC)"/>
+
+  <!-- Top window bar -->
+  <rect width="880" height="36" fill="#0b1220" opacity="0.72"/>
+  <line x1="0" y1="36" x2="880" y2="36" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="24" cy="18" r="5" fill="#f87171"/>
+  <circle cx="42" cy="18" r="5" fill="#fbbf24"/>
+  <circle cx="60" cy="18" r="5" fill="#34d399"/>
+  <text class="chrome" x="82" y="22">~/ahmed-abdalazez/profile.sh</text>
+
+  <!-- Live status badge -->
+  <rect x="706" y="8" width="154" height="20" rx="10" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-opacity="0.6" stroke-width="1"/>
+  <circle class="dotPulse" cx="720" cy="18" r="3.5" fill="#34d399"/>
+  <text class="pill" x="731" y="22" fill="#a7f3d0">OPEN TO BUILD</text>
+
+  <!-- Scanning beam on top edge -->
+  <rect class="scanline" x="0" y="0" width="260" height="2.5" fill="url(#scan)"/>
+
+  <!-- Main text block -->
+  <text class="prompt" x="42" y="76">&gt; whoami</text>
+  <rect class="cursor" x="112" y="64" width="7" height="14" rx="1" fill="#34d399"/>
+  <text class="name" x="42" y="122">Ahmed Abd Alazez</text>
+
+  <!-- Cycling role lines -->
+  <text class="role r1" x="42" y="158">Computer Engineering Student @ Cairo University</text>
+  <text class="role r2" x="42" y="158">Full-Stack • AI (RAG) • Embedded Systems Builder</text>
+  <text class="role r3" x="42" y="158">Flutter • Node.js • Python • C/C++ • ARM Assembly</text>
+
+  <!-- Quick focus pills -->
+  <g transform="translate(42, 182)">
+    <rect x="0" y="0" width="96" height="26" rx="13" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text class="pill" x="48" y="17" text-anchor="middle" fill="#bae6fd">AI &amp; RAG</text>
+
+    <rect x="108" y="0" width="114" height="26" rx="13" fill="#0f172a" stroke="#34d399" stroke-opacity="0.55"/>
+    <text class="pill" x="165" y="17" text-anchor="middle" fill="#a7f3d0">Full-Stack</text>
+
+    <rect x="234" y="0" width="116" height="26" rx="13" fill="#0f172a" stroke="#f0a500" stroke-opacity="0.55"/>
+    <text class="pill" x="292" y="17" text-anchor="middle" fill="#fde68a">Embedded</text>
+
+    <rect x="362" y="0" width="96" height="26" rx="13" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.55"/>
+    <text class="pill" x="410" y="17" text-anchor="middle" fill="#ddd6fe">Flutter</text>
+  </g>
+
+  <!-- Right-side circuit graphic + animated equalizer (nod to SoundSight & STM32) -->
+  <g transform="translate(650, 56)" opacity="0.9">
+    <!-- Subtle circuit traces -->
+    <path d="M 10 130 L 58 130 L 78 110 L 185 110" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+    <path d="M 35 150 L 90 150 L 112 128 L 190 128" fill="none" stroke="#134e4a" stroke-width="1.5"/>
+    <circle class="node n1" cx="58" cy="130" r="3.5" fill="#38bdf8"/>
+    <circle class="node n2" cx="112" cy="128" r="3.5" fill="#34d399"/>
+    <circle class="node n3" cx="185" cy="110" r="3.5" fill="#a78bfa"/>
+
+    <!-- Glass card behind waveform -->
+    <rect x="26" y="12" width="154" height="84" rx="14" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="1.2"/>
+    <text class="chrome" x="103" y="32" text-anchor="middle" fill="#7dd3fc" font-size="10">LIVE SIGNAL</text>
+    <!-- Animated bars -->
+    <rect class="bar b1" x="50" y="42" width="9" height="40" rx="4.5" fill="#38bdf8"/>
+    <rect class="bar b2" x="66" y="42" width="9" height="40" rx="4.5" fill="#34d399"/>
+    <rect class="bar b3" x="82" y="42" width="9" height="40" rx="4.5" fill="#7dd3fc"/>
+    <rect class="bar b4" x="98" y="42" width="9" height="40" rx="4.5" fill="#a78bfa"/>
+    <rect class="bar b5" x="114" y="42" width="9" height="40" rx="4.5" fill="#34d399"/>
+    <rect class="bar b6" x="130" y="42" width="9" height="40" rx="4.5" fill="#38bdf8"/>
+    <rect class="bar b7" x="146" y="42" width="9" height="40" rx="4.5" fill="#6ee7b7"/>
+  </g>
+</g>
+<rect width="880" height="240" rx="18" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 </svg>

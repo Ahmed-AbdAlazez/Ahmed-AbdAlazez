@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="118" viewBox="0 0 420 118" role="img" aria-label="Robotic-Nurse-Ziko-">
+<defs>
+  <linearGradient id="pbg_p_3" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0b1120"/>
+    <stop offset="100%" stop-color="#111a2e"/>
+  </linearGradient>
+  <linearGradient id="psh_p_3" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#f0a500" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f0a500" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#f0a500" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="pcp_p_3">
+    <rect x="2" y="2" width="416" height="114" rx="14"/>
+  </clipPath>
+</defs>
+<style>
+  .pbar { animation: pbreath 3.6s ease-in-out 1.50s infinite; }
+  .psweep { animation: psweep 6.5s ease-in-out 1.50s infinite; }
+  @keyframes pbreath { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  @keyframes psweep {
+    0%, 50% { transform: translateX(-160px) skewX(-20deg); opacity: 0; }
+    70% { opacity: 1; }
+    100% { transform: translateX(460px) skewX(-20deg); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pbar, .psweep { animation: none; } }
+</style>
+<rect x="2" y="2" width="416" height="114" rx="14" fill="url(#pbg_p_3)" stroke="#1e293b" stroke-width="1.5"/>
+<g clip-path="url(#pcp_p_3)">
+  <rect class="pbar" x="2" y="2" width="5" height="114" fill="#f0a500"/>
+  <rect class="psweep" x="0" y="2" width="120" height="114" fill="url(#psh_p_3)"/>
+</g>
+<text x="22" y="34" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="18" font-weight="800" fill="#f8fafc">Robotic-Nurse-Ziko-</text>
+<text x="22" y="54" font-family="'SFMono-Regular',Consolas,monospace" font-size="11.5" font-weight="600" fill="#f0a500">ARM Assembly • STM32F401</text>
+<text x="22" y="79" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" fill="#94a3b8">Robotic nurse assistant with GSM alerts,</text>
+<text x="22" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" fill="#94a3b8">temp sensing, LCD, audio &amp; robotic arm.</text>
+</svg>
