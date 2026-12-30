@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="58" viewBox="0 0 136 58" role="img" aria-label="ESP32">
+<style>
+.b{animation:float 2.6s ease-in-out 0.2s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.b{animation:none}}
+</style>
+<g class="b">
+  <rect x="6" y="12" width="124" height="38" rx="10" fill="#8a1c1c" stroke="#ff6b6b" stroke-width="1.5"/>
+  <text x="68" y="36" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#ffffff">ESP32</text>
+</g>
+</svg>

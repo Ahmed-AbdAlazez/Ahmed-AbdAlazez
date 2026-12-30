@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="170" viewBox="0 0 840 170" role="img" aria-label="Hi, I'm Ahmed Abd Alazez (Prof)">
+<defs>
+  <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#0d1117"/>
+    <stop offset="50%" stop-color="#161b22"/>
+    <stop offset="100%" stop-color="#0f2942"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#58a6ff"/>
+    <stop offset="50%" stop-color="#3fb950"/>
+    <stop offset="100%" stop-color="#58a6ff"/>
+  </linearGradient>
+</defs>
+<style>
+  .title {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 32px; font-weight: 800; fill: #f0f6fc; }}
+  .sub {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; fill: #8b949e; }}
+  .tag {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 13px; fill: #58a6ff; }}
+  .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+  .slide {{ animation: floatbar 4s ease-in-out infinite; }}
+  .orb {{ animation: drift 6s ease-in-out infinite; }}
+  @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+  @keyframes floatbar {{ 0%, 100% {{ transform: translateX(0); }} 50% {{ transform: translateX(18px); }} }}
+  @keyframes drift {{ 0%, 100% {{ transform: translateY(0); opacity: 0.16; }} 50% {{ transform: translateY(-10px); opacity: 0.28; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .pulse, .slide, .orb {{ animation: none; }} }}
+</style>
+<rect width="840" height="170" rx="16" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+<circle class="orb" cx="760" cy="40" r="65" fill="#58a6ff" opacity="0.16"/>
+<circle class="orb" cx="700" cy="145" r="45" fill="#3fb950" opacity="0.14"/>
+<rect class="slide" x="36" y="138" width="120" height="4" rx="2" fill="url(#accent)"/>
+<circle class="pulse" cx="44" cy="42" r="5" fill="#3fb950"/>
+<text class="tag" x="58" y="46">AVAILABLE TO COLLABORATE &amp; BUILD</text>
+<text class="title" x="36" y="88">Hi, I&#39;m Ahmed Abd Alazez (Prof)</text>
+<text class="sub" x="36" y="118">Computer Engineering Student @ Cairo University  &#8226;  Building Real-World Systems</text>
+</svg>
